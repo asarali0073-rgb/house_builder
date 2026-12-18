@@ -49,7 +49,6 @@ export default function Hero() {
   const copyBRef = useRef(null);
   const scrimRef = useRef(null);
   const introDone = useRef(false);
-  const restorePending = useRef(false);
   const clip = useBuildClip(canvasRef, videoRef);
   const [debug, setDebug] = useState(false);
   const [metrics, setMetrics] = useState(null);
@@ -57,46 +56,6 @@ export default function Hero() {
 
   useEffect(() => {
     setDebug(new URLSearchParams(window.location.search).get('debug') === '1');
-  }, []);
-
-  useEffect(() => {
-    const key = 'saltline-hero-scroll';
-    let restore;
-    try {
-      const navigation = performance.getEntriesByType('navigation')[0];
-      const saved = Number(sessionStorage.getItem(key));
-      if (navigation?.type === 'reload' && saved > 0) {
-        restorePending.current = true;
-        restore = requestAnimationFrame(() => {
-          const section = sectionRef.current;
-          if (section) {
-            const top = section.getBoundingClientRect().top + window.scrollY;
-            window.scrollTo({ top: top + Math.min(saved, section.offsetHeight - window.innerHeight), behavior: 'instant' });
-          }
-          restorePending.current = false;
-          sessionStorage.removeItem(key);
-        });
-      } else sessionStorage.removeItem(key);
-    } catch {
-      restorePending.current = false;
-    }
-    function save() {
-      try {
-        const section = sectionRef.current;
-        const rect = section?.getBoundingClientRect();
-        const offset = rect ? -rect.top : 0;
-        if (section && offset > 0 && offset < section.offsetHeight - window.innerHeight) {
-          sessionStorage.setItem(key, String(offset));
-        } else sessionStorage.removeItem(key);
-      } catch {
-        // Scroll restoration is unavailable when storage is disabled.
-      }
-    }
-    window.addEventListener('pagehide', save);
-    return () => {
-      cancelAnimationFrame(restore);
-      window.removeEventListener('pagehide', save);
-    };
   }, []);
 
   useEffect(() => {
@@ -119,7 +78,7 @@ export default function Hero() {
       last = now;
       try {
         const section = sectionRef.current;
-        if (!section || restorePending.current) return;
+        if (!section) return;
         const rect = section.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > window.innerHeight) return;
         const range = section.offsetHeight - window.innerHeight;
@@ -159,6 +118,7 @@ export default function Hero() {
           charsIn(bBlock, bOn, reduced);
         }
         scrimRef.current.style.opacity = 1 - clamp((tShow - 1.2) / 2);
+        scrimRef.current.style.visibility = tShow >= 3.2 ? 'hidden' : '';
 
         const travel = isMobile() ? smoothstep(clamp((tShow - 6) / (T_END - 6 - 0.6))) : 0;
         const anchor = isMobile() ? 0.76 - 0.5 * travel : 0.72;
@@ -198,10 +158,10 @@ export default function Hero() {
     <section id="hero" className="hero" ref={sectionRef}>
       <div className="stick">
         <div className="media">
-          <img ref={plateRef} src={H(IMG.plate, 2560)} alt="Cliff House construction sketch" />
+          <img id="heroPlate" ref={plateRef} src={H(IMG.plate, 2560)} alt="Cliff House construction sketch" />
           <canvas ref={canvasRef} id="heroCv" />
           <video ref={videoRef} muted playsInline preload="auto" aria-hidden="true" />
-          <canvas ref={cellsRef} id="cells" />
+          <canvas ref={cellsRef} id="cells" className="cells" />
         </div>
         <div className="scrimL" ref={scrimRef} />
         <div className="scrim" />
