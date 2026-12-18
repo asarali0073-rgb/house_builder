@@ -5,7 +5,7 @@
  */
 export default function Logo({ className = '', showType = true }) {
   return (
-    <a href="#hero" className={`logo ${className}`.trim()} aria-label="Saltline Builders — home">
+    <span className={`logo ${className}`.trim()} aria-label="Saltline Builders — home">
       <svg className="logoMark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
         <path className="lRoof" d="M6 20 L20 8 L34 20" />
         <path
@@ -19,6 +19,6 @@ export default function Logo({ className = '', showType = true }) {
           <span className="logoSub">Builders</span>
         </span>
       )}
-    </a>
+    </span>
   );
 }

@@ -16,16 +16,19 @@ export default function Gallery() {
   const gSrc = H(IMG.gallery, 1600);
 
   useEffect(() => {
+    const section = sec.current;
+    if (!section) return;
     const frame = () => {
+      if (sec.current !== section || !section.isConnected) return;
       const mobile = innerWidth <= 820;
       const pitch = innerWidth * (mobile ? 1 : 0.8);
       const travel = pitch * 3;
 
-      sec.current.style.height =
+      section.style.height =
         innerHeight + travel * (mobile ? 1.1 : 1) + 'px';
 
-      const rect = sec.current.getBoundingClientRect();
-      const total = sec.current.offsetHeight - innerHeight;
+      const rect = section.getBoundingClientRect();
+      const total = section.offsetHeight - innerHeight;
       const p = clamp(-rect.top / total, 0, 1);
       const x = -p * travel;
 
@@ -74,6 +77,7 @@ export default function Gallery() {
   }, []);
 
   const goTo = (i) => {
+    if (!sec.current) return;
     const total = sec.current.offsetHeight - innerHeight;
     const top = sec.current.offsetTop + (i / 3) * total;
     window.scrollTo({ top, behavior: 'smooth' });

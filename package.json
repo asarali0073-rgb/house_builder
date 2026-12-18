@@ -5,12 +5,29 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "lint": "next lint && eslint --ext .js,.cjs public/workers components/hero",
     "start": "next start"
+  },
+  "eslintConfig": {
+    "extends": "next/core-web-vitals",
+    "env": { "browser": true, "es2022": true },
+    "overrides": [
+      {
+        "files": ["public/workers/*.js"],
+        "env": { "worker": true },
+        "globals": { "MP4Box": "readonly", "DataStream": "readonly", "VideoDecoder": "readonly", "EncodedVideoChunk": "readonly", "OffscreenCanvas": "readonly" }
+      }
+    ]
   },
   "dependencies": {
     "lenis": "1.1.13",
+    "mp4box": "0.5.2",
     "next": "15.1.6",
     "react": "19.0.0",
     "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "eslint": "8.57.1",
+    "eslint-config-next": "15.1.6"
   }
 }

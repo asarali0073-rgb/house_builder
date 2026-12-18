@@ -1,5 +1,8 @@
 import { Inter_Tight } from 'next/font/google';
 import './globals.css';
+import Nav from '@/components/layout/Nav';
+import LenisProvider from '@/components/layout/LenisProvider';
+import Reveal from '@/components/layout/Reveal';
 
 const inter = Inter_Tight({
   subsets: ['latin'],
@@ -21,7 +24,12 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        <Nav />
+        <LenisProvider />
+        <Reveal />
+        {children}
+      </body>
     </html>
   );
 }

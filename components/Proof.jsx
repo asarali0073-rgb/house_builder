@@ -36,6 +36,19 @@ export default function Proof() {
           </div>
         ))}
       </div>
+
+      <div className="serviceCards">
+        {[
+          ['Custom villas', 'Architecture, engineering and delivery for private coastal homes.'],
+          ['Restorations', 'Sensitive renewal of existing stone, timber and historic structures.'],
+          ['Turnkey build', 'One team from survey and permits through handover and aftercare.'],
+        ].map(([title, text]) => (
+          <article key={title} className="fadeup">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
